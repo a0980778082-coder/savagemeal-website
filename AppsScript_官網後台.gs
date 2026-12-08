@@ -1,10 +1,10 @@
 function doGet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const menu = readRows_("菜單", 8);
-  const franchise = readRows_("加盟資訊", 7);
-  const settingsRows = readRows_("網站設定", 2);
+  // Public endpoint: expose only fields actually rendered by the storefront.
+  const menu = readRows_("菜單", 8).filter(r => r[3] === "上架").map(r => r.slice(0, 6));
+  const franchise = readRows_("加盟資訊", 7).filter(r => r[5] === "顯示").map(r => r.slice(0, 7));
+  // No current storefront consumer needs website settings; deny by default.
   const settings = {};
-  settingsRows.forEach(r => { if (r[0]) settings[r[0]] = r[1]; });
   return ContentService
     .createTextOutput(JSON.stringify({ menu, franchise, settings }))
     .setMimeType(ContentService.MimeType.JSON);
