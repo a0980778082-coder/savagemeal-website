@@ -681,6 +681,24 @@ footer{border-top:1px solid rgba(255,255,255,.16)}
   .r-steps button{font-size:13.5px}
   .r-nav .btn{flex:1}
 }
+
+/* ===== NY anim layer: fireworks show + dragon + lion dance (2026-12-26 preview) ===== */
+.ny-show{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.ny-dragon{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ny-lion-stage{position:absolute;left:0;right:0;bottom:0;height:196px;z-index:2;pointer-events:none}
+.ny-lion{position:absolute;left:0;bottom:2px;width:302px;will-change:transform}
+.ny-lion svg{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:900px){
+  .ny-lion-stage{position:relative;height:104px;margin-top:2px}
+  .ny-lion{width:132px;bottom:0}
+}
+@media(max-width:560px){
+  .ny-lion-stage{height:88px}
+  .ny-lion{width:112px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ny-show,.ny-dragon{display:none}
+}
 </style>
 </head>
 <body>
@@ -720,6 +738,108 @@ footer{border-top:1px solid rgba(255,255,255,.16)}
       <div class="hero-kcal-note">熱量為估算，僅供參考：以正常飯量 200g＋配菜 6 樣（各約 30g）＋主餐計算，實際依當日配菜、醬料與飯量而異。</div>
     </div>
   </div>
+  <canvas class="ny-show" id="nyShow" aria-hidden="true"></canvas>
+  <svg class="ny-dragon" id="nyDragon" aria-hidden="true" focusable="false">
+    <g id="nyDragonBody"></g>
+    <g id="nyDragonHead" style="display:none">
+      <path d="M-34 -18 L-22 -34 L-12 -20 L0 -36 L8 -21 L20 -32 L24 -16 L10 -12 L-8 -14 L-24 -10 Z" fill="#3d8a6d"/>
+      <path d="M-16 -24 L-27 -41 M-27 -41 L-38 -45 M-27 -41 L-25 -54" stroke="#d99a2b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M-38 -4 Q-52 2 -38 10 Q-30 4 -38 -4Z" fill="#57a37e"/>
+      <path d="M-42 -8 Q-44 -25 -25 -27 L16 -25 Q40 -23 45 -9 L45 1 Q45 12 31 14 L-24 16 Q-42 14 -42 -8Z" fill="#cf3b2a"/>
+      <path d="M-42 6 Q0 16 45 4 L45 1 Q45 12 31 14 L-24 16 Q-42 14 -42 6Z" fill="#b03327" opacity=".65"/>
+      <path d="M29 -15 L57 -11 Q62 -10 61 -3 L60 3 L29 4Z" fill="#d94f30"/>
+      <path d="M50 -18 L57 -26 L60 -15 Q55 -12 50 -18Z" fill="#f6c453"/>
+      <circle cx="50" cy="-4" r="2.6" fill="#7c2a1f"/>
+      <path d="M29 5 L55 7 Q58 7 56 12 L52 17 L30 14Z" fill="#a82c1e"/>
+      <path d="M35 4 L39 4 L37 10Z M45 4.5 L49 4.5 L47 10.5Z" fill="#fff8ea"/>
+      <ellipse cx="49" cy="11" rx="5" ry="2.6" fill="#e56b5d"/>
+      <path d="M58 -1 Q86 3 99 22 M57 -8 Q84 -13 95 -27" stroke="#d99a2b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="9" cy="-13" r="7" fill="#fff8ea"/>
+      <circle cx="10.5" cy="-12.5" r="3.4" fill="#241a16"/>
+      <circle cx="11.8" cy="-14" r="1.3" fill="#fff"/>
+      <path d="M-2 -21 Q9 -26 20 -20" stroke="#f6c453" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="-8" cy="5" r="4.4" fill="none" stroke="#f6c453" stroke-width="2.2"/>
+      <circle cx="-8" cy="5" r="1.4" fill="#f6c453"/>
+    </g>
+  </svg>
+  <div class="ny-lion-stage" aria-hidden="true">
+    <div class="ny-lion" id="nyLion">
+      <svg viewBox="0 0 320 200" focusable="false">
+        <g id="lionAll">
+          <g id="lionTail">
+            <path d="M62 132 C32 124 22 96 33 68" fill="none" stroke="#d99a2b" stroke-width="10" stroke-linecap="round"/>
+            <path d="M33 40 C22 56 22 68 33 80 C44 68 44 56 33 40Z" fill="#d94f30"/>
+            <path d="M33 50 C27 60 27 68 33 74 C39 68 39 60 33 50Z" fill="#f6c453"/>
+          </g>
+          <g id="legBack">
+            <path d="M97 146 L119 146 L118 176 Q118 182 112 182 L104 182 Q98 182 98 176Z" fill="#fdf6e9"/>
+            <path d="M95 176 L121 176 Q126 176 126 183 Q126 190 119 190 L96 190 Q90 190 91 182 Q92 176 95 176Z" fill="#b03327"/>
+          </g>
+          <g id="legFront">
+            <path d="M183 146 L205 146 L204 176 Q204 182 198 182 L190 182 Q184 182 184 176Z" fill="#fdf6e9"/>
+            <path d="M181 176 L207 176 Q212 176 212 183 Q212 190 205 190 L182 190 Q176 190 177 182 Q178 176 181 176Z" fill="#b03327"/>
+          </g>
+          <g id="lionBody">
+            <defs>
+              <clipPath id="lionClothClip"><path d="M64 94 Q150 74 226 94 L230 156 Q214 145 199 158 Q184 145 169 158 Q154 145 139 158 Q124 145 109 158 Q94 145 79 158 Q66 148 60 156Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#lionClothClip)">
+              <rect x="56" y="72" width="178" height="34" fill="#cf3b2a"/>
+              <rect x="56" y="106" width="178" height="13" fill="#f6c453"/>
+              <rect x="56" y="119" width="178" height="13" fill="#2a655c"/>
+              <rect x="56" y="132" width="178" height="34" fill="#a82c1e"/>
+              <circle cx="92" cy="90" r="4" fill="#f6c453"/><circle cx="122" cy="86" r="4" fill="#f6c453"/><circle cx="152" cy="84" r="4" fill="#f6c453"/><circle cx="182" cy="86" r="4" fill="#f6c453"/><circle cx="208" cy="90" r="4" fill="#f6c453"/>
+            </g>
+            <path d="M64 94 Q150 74 226 94 L230 156 Q214 145 199 158 Q184 145 169 158 Q154 145 139 158 Q124 145 109 158 Q94 145 79 158 Q66 148 60 156Z" fill="none" stroke="#d99a2b" stroke-width="2.5"/>
+          </g>
+          <g id="lionHead">
+            <circle cx="240" cy="52" r="19" fill="#f6c453"/><circle cx="298" cy="50" r="19" fill="#f6c453"/>
+            <circle cx="226" cy="86" r="20" fill="#f6c453"/><circle cx="232" cy="126" r="19" fill="#f6c453"/>
+            <circle cx="268" cy="142" r="19" fill="#f6c453"/><circle cx="306" cy="124" r="19" fill="#f6c453"/>
+            <circle cx="312" cy="84" r="20" fill="#f6c453"/><circle cx="269" cy="40" r="19" fill="#f6c453"/>
+            <circle cx="242" cy="56" r="16" fill="#fdf6e9"/><circle cx="296" cy="54" r="16" fill="#fdf6e9"/>
+            <circle cx="230" cy="88" r="17" fill="#fdf6e9"/><circle cx="236" cy="124" r="16" fill="#fdf6e9"/>
+            <circle cx="268" cy="138" r="16" fill="#fdf6e9"/><circle cx="302" cy="122" r="16" fill="#fdf6e9"/>
+            <circle cx="308" cy="86" r="17" fill="#fdf6e9"/><circle cx="269" cy="46" r="16" fill="#fdf6e9"/>
+            <circle cx="269" cy="95" r="47" fill="#cf3b2a"/>
+            <path d="M226 116 Q269 152 312 116 Q306 143 269 143 Q232 143 226 116Z" fill="#b03327" opacity=".55"/>
+            <circle cx="233" cy="57" r="11" fill="#cf3b2a" stroke="#d99a2b" stroke-width="3"/>
+            <circle cx="233" cy="57" r="5" fill="#ffe9b8"/>
+            <circle cx="303" cy="55" r="11" fill="#cf3b2a" stroke="#d99a2b" stroke-width="3"/>
+            <circle cx="303" cy="55" r="5" fill="#ffe9b8"/>
+            <path d="M269 30 L262 46 L276 46Z" fill="#2a655c"/>
+            <circle cx="269" cy="28" r="5" fill="#f6c453"/>
+            <circle cx="269" cy="64" r="12.5" fill="#f6c453" stroke="#d99a2b" stroke-width="2"/>
+            <text x="269" y="69.5" text-anchor="middle" font-size="13" font-weight="900" fill="#8c3226" font-family="'Noto Serif TC',serif">福</text>
+            <path d="M230 80 Q243 71 257 79" stroke="#f6c453" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M281 79 Q295 71 308 80" stroke="#f6c453" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <g class="lionEye">
+              <ellipse cx="244" cy="93" rx="10.5" ry="11.5" fill="#fff8ea"/>
+              <circle cx="245" cy="94.5" r="5.2" fill="#241a16"/>
+              <circle cx="247" cy="92" r="1.8" fill="#fff"/>
+            </g>
+            <g class="lionEye">
+              <ellipse cx="294" cy="93" rx="10.5" ry="11.5" fill="#fff8ea"/>
+              <circle cx="295" cy="94.5" r="5.2" fill="#241a16"/>
+              <circle cx="297" cy="92" r="1.8" fill="#fff"/>
+            </g>
+            <circle cx="223" cy="114" r="6" fill="none" stroke="#f6c453" stroke-width="2.4"/>
+            <circle cx="315" cy="114" r="6" fill="none" stroke="#f6c453" stroke-width="2.4"/>
+            <ellipse cx="269" cy="123" rx="31" ry="21" fill="#ffe9b8"/>
+            <path d="M269 101 Q283 103 281 113 Q279 121 269 121 Q259 121 257 113 Q255 103 269 101Z" fill="#2a655c"/>
+            <circle cx="263" cy="111" r="1.8" fill="#ffe9b8"/><circle cx="275" cy="111" r="1.8" fill="#ffe9b8"/>
+            <circle cx="252" cy="118" r="1.5" fill="#c98a5a"/><circle cx="248" cy="124" r="1.5" fill="#c98a5a"/><circle cx="286" cy="118" r="1.5" fill="#c98a5a"/><circle cx="290" cy="124" r="1.5" fill="#c98a5a"/>
+            <path d="M245 131 Q269 157 293 131 Q269 141 245 131Z" fill="#7c1f16"/>
+            <path d="M249 132 L259 132 L254 142Z" fill="#fff8ea"/>
+            <path d="M279 132 L289 132 L284 142Z" fill="#fff8ea"/>
+            <ellipse cx="269" cy="145" rx="9" ry="4.6" fill="#e56b5d"/>
+            <circle cx="252" cy="146" r="6" fill="#fdf6e9"/><circle cx="264" cy="149" r="6" fill="#fdf6e9"/><circle cx="276" cy="149" r="6" fill="#fdf6e9"/><circle cx="287" cy="146" r="6" fill="#fdf6e9"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
   <div class="doodle-layer" aria-hidden="true">
     
     <!-- broccoli buddy pointing down at the bentos -->
@@ -1942,6 +2062,317 @@ btn.addEventListener("click",function(){
   function start(){size();seedDust();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
   var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(start,180);});
   start();
+})();
+</script>
+<script>
+/* NY anim: lion dance + dragon flyby + fireworks show with "2027" (2026-12-26 preview build) */
+(function(){
+  var hero=document.getElementById("heroStage");
+  if(!hero)return;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PREVIEW=/[?&]nypreview\b/.test(window.location.search);
+  function isMobile(){return window.matchMedia("(max-width: 900px)").matches;}
+  var TAU=Math.PI*2;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+
+  /* ================= Lion dance ================= */
+  var lion=document.getElementById("nyLion");
+  var stage=lion?lion.parentElement:null;
+  var gAll=document.getElementById("lionAll"),gHead=document.getElementById("lionHead"),
+      gTail=document.getElementById("lionTail"),gBody=document.getElementById("lionBody"),
+      gLegF=document.getElementById("legFront"),gLegB=document.getElementById("legBack");
+  var eyeG=lion?lion.querySelectorAll(".lionEye"):[];
+  var EYE_C=[[244,93],[294,93]];
+  var lionState={x:0,dir:1,mode:"walk",modeT:0,step:0,shakeT:-9};
+  function lionW(){return lion?lion.offsetWidth:0;}
+  function lionRange(){
+    var w=stage?stage.clientWidth:0,lw=lionW();
+    return {min:Math.max(2,w*0.02),max:Math.max(10,w-lw-Math.max(2,w*0.02))};
+  }
+  function placeLionStatic(){
+    if(!lion)return;
+    var r=lionRange();
+    lionState.x=r.min+(r.max-r.min)*0.08;
+    lion.style.transform="translate3d("+lionState.x+"px,0,0)";
+  }
+  function blinkK(t){
+    function dip(p){return p<0.14?Math.sin(p/0.14*Math.PI):0;}
+    var a=dip(t%4.6),b=dip((t+0.22)%7.3);
+    return 1-Math.max(a,b)*0.88;
+  }
+  function updateLion(t,dt){
+    if(!lion||!stage)return;
+    var r=lionRange();
+    if(r.max<=r.min+4){placeLionStatic();return;}
+    lionState.modeT+=dt;
+    var speed=(r.max-r.min)/(PREVIEW?9:13.5);
+    if(lionState.mode==="walk"){
+      lionState.x+=lionState.dir*speed*dt;
+      lionState.step+=speed*dt/23;
+      if(lionState.dir>0&&lionState.x>=r.max){lionState.x=r.max;lionState.mode="dance";lionState.modeT=0;}
+      else if(lionState.dir<0&&lionState.x<=r.min){lionState.x=r.min;lionState.mode="dance";lionState.modeT=0;}
+      if(t-lionState.shakeT>5.6)lionState.shakeT=t;
+    }else{
+      lionState.step+=dt*4.4;
+      if(lionState.modeT>(PREVIEW?2.2:3.0)){lionState.mode="walk";lionState.dir*=-1;lionState.modeT=0;}
+    }
+    var dancing=lionState.mode==="dance";
+    var bob=-Math.abs(Math.sin(lionState.step*Math.PI))*(dancing?9:6.5);
+    var hop=dancing?-Math.abs(Math.sin(lionState.modeT*5.2))*5:0;
+    lion.style.transform="translate3d("+lionState.x.toFixed(1)+"px,0,0)";
+    var flip=lionState.dir<0?"translate(320 0) scale(-1 1)":"";
+    gAll.setAttribute("transform",flip+" translate(0 "+(bob+hop).toFixed(2)+")");
+    var legA=Math.sin(lionState.step*Math.PI*2)*(dancing?10:17);
+    gLegF.setAttribute("transform","rotate("+legA.toFixed(2)+" 194 148)");
+    gLegB.setAttribute("transform","rotate("+(-legA).toFixed(2)+" 108 148)");
+    gBody.setAttribute("transform","rotate("+(Math.sin(t*1.8)*1.1).toFixed(2)+" 150 96)");
+    gTail.setAttribute("transform","rotate("+(Math.sin(t*3.1)*9).toFixed(2)+" 60 130)");
+    var nod=Math.sin(t*1.5)*2.6,shake=0;
+    var st=t-lionState.shakeT;
+    if(dancing)shake=Math.sin(lionState.modeT*20)*6.5*Math.min(1,lionState.modeT*3);
+    else if(st<0.8)shake=Math.sin(st/0.8*Math.PI*4)*(1-st/0.8)*6;
+    gHead.setAttribute("transform","rotate("+(nod+shake).toFixed(2)+" 232 122) translate(0 "+(Math.sin(lionState.step*Math.PI*2)*(dancing?2.4:1.4)).toFixed(2)+")");
+    var bk=blinkK(t);
+    for(var i=0;i<eyeG.length;i++){
+      var c=EYE_C[i];
+      eyeG[i].setAttribute("transform","translate("+c[0]+" "+c[1]+") scale(1 "+bk.toFixed(3)+") translate("+(-c[0])+" "+(-c[1])+")");
+    }
+  }
+
+  /* ================= Dragon flyby ================= */
+  var dSvg=document.getElementById("nyDragon"),dHead=document.getElementById("nyDragonHead"),dBody=document.getElementById("nyDragonBody");
+  var SEG=15,segs=[],fins=[];
+  if(dBody){
+    var NS="http://www.w3.org/2000/svg";
+    for(var i=0;i<SEG;i++){
+      var c=document.createElementNS(NS,"circle");
+      c.setAttribute("fill",i%2?"#b03327":"#cf3b2a");
+      c.setAttribute("stroke","rgba(246,196,83,.55)");
+      c.setAttribute("stroke-width","1.4");
+      c.style.display="none";
+      dBody.appendChild(c);segs.push(c);
+      if(i%3===1){
+        var f=document.createElementNS(NS,"path");
+        f.setAttribute("d","M-7 0 L0 -13 L7 0 Z");
+        f.setAttribute("fill","#f6c453");
+        f.style.display="none";
+        dBody.appendChild(f);fins.push({el:f,seg:i});
+      }
+    }
+  }
+  var dragon={active:false,t:0,next:PREVIEW?6:11,trail:[]};
+  function dragonPos(p,W,H){
+    var x=-150+(W+300)*p;
+    var y=H*0.17+Math.sin(p*Math.PI*2.4)*H*0.05+Math.sin(p*Math.PI)*H*0.035;
+    return {x:x,y:y};
+  }
+  function trailPoint(tr,dist){
+    var acc=0;
+    for(var i=1;i<tr.length;i++){
+      var dx=tr[i-1].x-tr[i].x,dy=tr[i-1].y-tr[i].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(acc+d>=dist){
+        var k=d>0?(dist-acc)/d:0;
+        return {x:tr[i].x+dx*k,y:tr[i].y+dy*k,
+                a:Math.atan2(tr[i-1].y-tr[i].y,tr[i-1].x-tr[i].x)};
+      }
+      acc+=d;
+    }
+    var last=tr[tr.length-1],prev=tr[tr.length-2]||last;
+    return {x:last.x,y:last.y,a:Math.atan2(prev.y-last.y,prev.x-last.x)};
+  }
+  function updateDragon(t,dt,W,H){
+    if(!dSvg||reduced)return;
+    if(!dragon.active){
+      dragon.next-=dt;
+      if(dragon.next<=0&&W>0){dragon.active=true;dragon.t=0;dragon.trail=[];dHead.style.display="";}
+      else return;
+    }
+    dragon.t+=dt/(PREVIEW?7:8.5);
+    var p=dragon.t;
+    if(p>=1){
+      dragon.active=false;dragon.next=PREVIEW?rnd(11,15):rnd(24,36);
+      dHead.style.display="none";
+      for(var j=0;j<segs.length;j++)segs[j].style.display="none";
+      for(var k=0;k<fins.length;k++)fins[k].el.style.display="none";
+      return;
+    }
+    var pos=dragonPos(p,W,H);
+    var ahead=dragonPos(Math.min(1,p+0.006),W,H);
+    var ang=Math.atan2(ahead.y-pos.y,ahead.x-pos.x)*180/Math.PI;
+    var hs=Math.max(0.55,Math.min(1.05,W/1600));
+    dHead.setAttribute("transform","translate("+pos.x.toFixed(1)+" "+pos.y.toFixed(1)+") rotate("+ang.toFixed(1)+") scale("+hs.toFixed(2)+")");
+    dragon.trail.unshift({x:pos.x,y:pos.y});
+    if(dragon.trail.length>420)dragon.trail.pop();
+    for(var i=0;i<SEG;i++){
+      var tp=trailPoint(dragon.trail,26+i*15.5);
+      var r=(17*(1-i/(SEG+2))+5)*hs;
+      var s=segs[i];
+      s.style.display="";
+      s.setAttribute("cx",tp.x.toFixed(1));s.setAttribute("cy",tp.y.toFixed(1));s.setAttribute("r",r.toFixed(1));
+      s.setAttribute("data-a",tp.a);
+    }
+    for(var m=0;m<fins.length;m++){
+      var fs=segs[fins[m].seg],fr=parseFloat(fs.getAttribute("r")),fa=parseFloat(fs.getAttribute("data-a")||"0");
+      var fel=fins[m].el;
+      fel.style.display="";
+      fel.setAttribute("transform","translate("+fs.getAttribute("cx")+" "+fs.getAttribute("cy")+") rotate("+(fa*180/Math.PI).toFixed(1)+") translate(0 "+(-fr*0.82).toFixed(1)+") scale("+(fr/15).toFixed(2)+")");
+    }
+  }
+
+  /* ================= Fireworks show + "2027" ================= */
+  var cv=document.getElementById("nyShow"),ctx=cv&&cv.getContext?cv.getContext("2d"):null;
+  var W=0,H=0,parts=[],rocket=null,textShow=null,nextBurst=PREVIEW?1.2:2.2,nextText=PREVIEW?3.4:7;
+  var PALETTE=["#f6c453","#ffe9b8","#e07840","#d94f30","#e23c2a","#fff3d6","#57a37e"];
+  function sizeCanvas(){
+    var r=hero.getBoundingClientRect();
+    W=Math.max(1,Math.round(r.width));H=Math.max(1,Math.round(r.height));
+    if(ctx){cv.width=W;cv.height=H;}
+    if(dSvg)dSvg.setAttribute("viewBox","0 0 "+W+" "+H);
+  }
+  function burst(x,y,big){
+    var n=Math.round((isMobile()?26:44)*(big?1.25:1));
+    var col=PALETTE[Math.random()*PALETTE.length|0];
+    for(var i=0;i<n;i++){
+      if(parts.length>950)return;
+      var a=Math.random()*TAU,sp=rnd(1.1,4.4)*(big?1.15:1);
+      parts.push({kind:0,x:x,y:y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-0.5,
+        life:1,decay:rnd(0.007,0.016),r:rnd(1.1,2.5),c:Math.random()<0.3?"#ffe9b8":col});
+    }
+  }
+  function sampleTextPoints(){
+    var oc=document.createElement("canvas");oc.width=760;oc.height=210;
+    var o=oc.getContext("2d");
+    o.font="italic 700 168px 'Playfair Display',Georgia,serif";
+    o.textAlign="center";o.textBaseline="middle";o.fillStyle="#fff";
+    o.fillText("2027",380,112);
+    var target=isMobile()?300:540,step=5,pts=[],guard=0;
+    while(guard++<8){
+      pts=[];
+      var img=o.getImageData(0,0,760,210).data;
+      for(var y=0;y<210;y+=step)for(var x=0;x<760;x+=step){
+        if(img[(y*760+x)*4+3]>120)pts.push({x:x,y:y});
+      }
+      if(pts.length>target&&step<10)step++;
+      else if(pts.length<target*0.6&&step>3)step--;
+      else break;
+    }
+    return pts;
+  }
+  function startTextShow(t){
+    var cx=W*rnd(0.46,0.54);
+    rocket={x:cx,y:H-4,sx:cx,sy:H-4,tx:cx,ty:H*(isMobile()?0.285:0.30),t:0,dur:0.75};
+    textShow={phase:"rocket",born:t,pts:null,holdUntil:1e12};
+  }
+  function igniteText(t){
+    var raw=sampleTextPoints();
+    var bw=Math.min(W*(isMobile()?0.84:0.66),680),scale=bw/760,bh=210*scale;
+    var ox=(W-bw)/2,oy=H*(isMobile()?0.285:0.30)-bh/2;
+    var cols=["#d94f30","#c03428","#e07840","#b97e1e","#d99a2b","#f6c453"];
+    for(var i=0;i<raw.length;i++){
+      if(parts.length>950)break;
+      parts.push({kind:1,x:rocket.tx,y:rocket.ty,px:rocket.tx,py:rocket.ty,
+        vx:rnd(-3.4,3.4),vy:rnd(-3.4,3.4),
+        tx:ox+raw[i].x*scale,ty:oy+raw[i].y*scale,
+        life:1,r:rnd(1.9,2.9),c:cols[Math.random()*cols.length|0],seed:Math.random()*10});
+    }
+    textShow.phase="form";textShow.pts=raw.length;
+    textShow.holdUntil=t+3.5;
+  }
+  function updateShow(t,dt){
+    if(!ctx||reduced)return;
+    ctx.clearRect(0,0,W,H);
+    nextBurst-=dt;nextText-=dt;
+    var textBusy=!!textShow;
+    if(nextText<=0&&!textShow){startTextShow(t);nextText=PREVIEW?rnd(15,19):rnd(30,40);textBusy=true;}
+    if(nextBurst<=0){
+      if(!textBusy)burst(W*rnd(0.12,0.88),H*rnd(0.10,0.34),false);
+      nextBurst=PREVIEW?rnd(3.4,5):rnd(5.2,8.6);
+    }
+    if(rocket){
+      rocket.t+=dt;
+      var k=Math.min(1,rocket.t/rocket.dur),e=1-Math.pow(1-k,3);
+      rocket.x=rocket.sx+(rocket.tx-rocket.sx)*e;
+      rocket.y=rocket.sy+(rocket.ty-rocket.sy)*e;
+      ctx.globalAlpha=0.85;ctx.fillStyle="#ffe9b8";
+      ctx.beginPath();ctx.arc(rocket.x,rocket.y,2.4,0,TAU);ctx.fill();
+      ctx.globalAlpha=0.35;
+      ctx.beginPath();ctx.arc(rocket.x,rocket.y+7,1.6,0,TAU);ctx.fill();
+      ctx.globalAlpha=1;
+      if(k>=1){igniteText(t);rocket=null;}
+    }
+    var released=textShow&&t>textShow.holdUntil;
+    for(var i=parts.length-1;i>=0;i--){
+      var p=parts[i];
+      p.px=p.x;p.py=p.y;
+      if(p.kind===0){
+        p.x+=p.vx;p.y+=p.vy;p.vy+=0.03;p.vx*=0.985;p.vy*=0.99;p.life-=p.decay;
+        if(p.life<=0){parts.splice(i,1);continue;}
+        ctx.globalAlpha=Math.max(0,p.life);
+        ctx.fillStyle=p.c;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r*Math.max(0.3,p.life),0,TAU);ctx.fill();
+      }else{
+        if(!released){
+          p.vx+=(p.tx-p.x)*0.021;p.vy+=(p.ty-p.y)*0.021;
+          p.vx*=0.86;p.vy*=0.86;
+          p.x+=p.vx+Math.sin(t*7+p.seed)*0.35;
+          p.y+=p.vy+Math.cos(t*6.3+p.seed)*0.35;
+          ctx.globalAlpha=0.72+0.28*Math.sin(t*9+p.seed*3);
+        }else{
+          p.vy+=0.045;p.x+=p.vx;p.y+=p.vy;p.vx*=0.99;
+          p.life-=0.016;
+          if(p.life<=0){parts.splice(i,1);continue;}
+          ctx.globalAlpha=Math.max(0,p.life);
+        }
+        ctx.fillStyle=p.c;
+        ctx.globalAlpha*=0.16;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r*2.7,0,TAU);ctx.fill();
+        ctx.globalAlpha/=0.16;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill();
+      }
+    }
+    ctx.globalAlpha=1;
+    if(textShow&&textShow.phase==="form"&&released&&!parts.some(function(q){return q.kind===1;}))textShow=null;
+  }
+
+  /* ================= Master loop ================= */
+  var raf=0,lastTs=0,running=false,inView=true;
+  function frame(ts){
+    if(!running)return;
+    raf=requestAnimationFrame(frame);
+    var t=ts/1000,dt=Math.min(0.05,lastTs?t-lastTs:0.016);
+    lastTs=t;
+    if(document.hidden)return;
+    updateLion(t,dt);
+    updateDragon(t,dt,W,H);
+    updateShow(t,dt);
+  }
+  function start(){
+    if(running)return;
+    running=true;lastTs=0;
+    raf=requestAnimationFrame(frame);
+  }
+  function stop(){running=false;cancelAnimationFrame(raf);}
+  function init(){
+    sizeCanvas();
+    if(reduced){placeLionStatic();return;}
+    placeLionStatic();
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){
+        inView=es[0].isIntersecting;
+        if(inView)start();else stop();
+      },{threshold:0.02}).observe(hero);
+    }else start();
+    document.addEventListener("visibilitychange",function(){
+      if(document.hidden)stop();else if(inView)start();
+    });
+  }
+  var rto;
+  window.addEventListener("resize",function(){
+    clearTimeout(rto);
+    rto=setTimeout(function(){sizeCanvas();if(reduced)placeLionStatic();},180);
+  });
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+  else init();
 })();
 </script>
 </body>
